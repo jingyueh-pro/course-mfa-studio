@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>視覺藝術創作Ⅳ期末成果展</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 版面構想：像梯間那面牆，一塊深色底，中間一塊 16:9 的光，作品排在光的下面。 */
+:root {
+  --bg: #0e1116;
+  --surface: #161b23;
+  --line: #2a313c;
+  --text: #ebe8e1;
+  --muted: #9aa3b0;
+  --accent: #f0b95a;
+  --accent-ink: #1a1305;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* 範例提示條 */
+.notice {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  padding: 8px 0;
+}
+.ph {
+  border-bottom: 1px dashed var(--accent);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.notice .ph { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+
+/* 頂部 */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 24px; padding: 20px 0 16px;
+}
+.brand { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--muted); }
+.topbar nav { display: flex; gap: 20px; font-size: 0.875rem; }
+.topbar nav a { color: var(--text); text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
+.topbar nav a:hover { border-bottom-color: var(--accent); }
+
+/* 主視覺 */
+.screen { position: relative; border: 1px solid var(--line); background: #000; }
+.screen canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.screen .cap {
+  position: absolute; left: 12px; bottom: 10px;
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em;
+  color: #cfd4dc; background: rgba(14, 17, 22, 0.72); padding: 2px 8px;
+}
+.hero-text { padding: 32px 0 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin: 0 0 8px; letter-spacing: 0.04em; }
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.2; margin: 0 0 16px;
+  text-wrap: balance;
+}
+.lead { max-width: 40rem; margin: 0; font-size: 1.0625rem; color: var(--text); }
+
+/* 規格列 */
+.specs {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0;
+  margin: 32px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.specs div { padding: 14px 16px 14px 0; }
+.specs dt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+.specs dd { margin: 2px 0 0; font-size: 1rem; }
+
+/* 作品區 */
+section { padding-top: 56px; }
+h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 8px; font-weight: 600; text-wrap: balance; }
+.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.9375rem; max-width: 40rem; }
+.count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 24px; }
+
+.grid {
+  display: grid; gap: 40px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  list-style: none; margin: 0; padding: 0;
+}
+.work .frame {
+  position: relative; aspect-ratio: 16 / 9; background: var(--surface);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.work .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.work .frame.empty {
+  background:
+    radial-gradient(60% 80% at 25% 40%, hsl(var(--h) 70% 55% / 0.55), transparent 70%),
+    radial-gradient(50% 70% at 75% 65%, hsl(calc(var(--h) + 150) 60% 50% / 0.35), transparent 70%),
+    var(--surface);
+}
+.work .frame .label {
+  position: absolute; left: 10px; top: 8px;
+  font-family: var(--font-mono); font-size: 0.6875rem; color: #cfd4dc; letter-spacing: 0.04em;
+}
+.work .frame .len {
+  position: absolute; right: 10px; bottom: 8px;
+  font-family: var(--font-mono); font-size: 0.75rem; color: #e8ebf0;
+  background: rgba(14, 17, 22, 0.72); padding: 0 6px;
+}
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 14px 0 4px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+.work h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.4; margin: 0; }
+.work .by { margin: 0 0 8px; font-size: 0.875rem; color: var(--muted); }
+.work .desc { margin: 0; font-size: 0.9375rem; max-width: 65ch; }
+
+/* 資訊 */
+.info { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); border-top: 1px solid var(--line); }
+.info div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); }
+.info dt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+.info dd { margin: 2px 0 0; }
+.rights { margin-top: 24px; font-size: 0.875rem; color: var(--muted); max-width: 40rem; }
+
+footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 480px) {
+  .topbar nav { gap: 16px; }
+  .specs div { padding-right: 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="notice">
+  <div class="wrap">範例頁面。標示成 <span class="ph">【虛線】</span> 的地方請換成實際內容；「範例作品」換成同學的影片、標題與說明。</div>
+</div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">視覺藝術創作Ⅳ期末成果展</div>
+    <nav aria-label="頁內導覽">
+      <a href="#about">關於</a>
+      <a href="#works">作品</a>
+      <a href="#info">資訊</a>
+    </nav>
+  </header>
+
+  <figure class="screen" style="margin:0">
+    <canvas id="hero" width="640" height="360" role="img" aria-label="緩慢移動的暖色與冷色光斑，像投影在牆上的示意動畫"></canvas>
+    <figcaption class="cap">示意動畫，非參展作品</figcaption>
+  </figure>
+
+  <div class="hero-text" id="about">
+    <p class="eyebrow">2026 秋季學期 · 期末成果展</p>
+    <h1>梯間之光</h1>
+    <p class="lead">每位同學從自己的期中作品出發，用 TouchDesigner 做成一支影片。影片在系館梯間的投影幕輪播，這個網頁收錄全部作品與同學的說明。</p>
+  </div>
+
+  <dl class="specs">
+    <div><dt>影片長度</dt><dd>30–45 秒</dd></div>
+    <div><dt>規格</dt><dd>1280×720 · 30 fps</dd></div>
+    <div><dt>輪播總長</dt><dd>約 <span class="ph">【00】</span> 分鐘</dd></div>
+  </dl>
+
+  <section id="works" aria-labelledby="works-h">
+    <h2 id="works-h">作品</h2>
+    <p class="sub">每件作品附標題、作者和 100 字以內的說明。</p>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section id="info" aria-labelledby="info-h">
+    <h2 id="info-h">展覽資訊</h2>
+    <dl class="info">
+      <div><dt>展期</dt><dd>12 月 21 日（一）至 12 月 24 日（四）</dd></div>
+      <div><dt>作品地點</dt><dd>系館梯間投影幕</dd></div>
+      <div><dt>觀看時間</dt><dd>11:00–15:00</dd></div>
+      <div><dt>課程</dt><dd>視覺藝術創作Ⅳ</dd></div>
+      <div><dt>指導老師</dt><dd>曾靖越</dd></div>
+      <div><dt>聯絡</dt><dd><a href="mailto:jingyueh@utaipei.edu.tw">jingyueh@utaipei.edu.tw</a></dd></div>
+    </dl>
+    <p class="rights">作品皆經作者同意公開，影片版權屬於作者。</p>
+  </section>
+
+  <footer>© 2026 視覺藝術創作Ⅳ 全體同學</footer>
+</div>
+
+<script>
+/* ---- 作品資料：新增一件就複製一個 { } ----
+   length : 影片長度，格式 "00:38"
+   video  : YouTube 不公開連結網址最後那串代碼，例如 "dQw4w9WgXcQ"；沒有就留空字串
+   hue    : 預留畫面的色相，0–360，沒有影片時才用到 */
+const WORKS = [
+  { n: "01", length: "00:38", title: "範例作品 01", name: "學生姓名", hue: 38,  video: "", desc: "（範例）這裡放同學寫的說明，100 字以內。" },
+  { n: "02", length: "00:41", title: "範例作品 02", name: "學生姓名", hue: 205, video: "", desc: "（範例）這裡放同學寫的說明，100 字以內。" },
+  { n: "03", length: "00:35", title: "範例作品 03", name: "學生姓名", hue: 20,  video: "", desc: "（範例）這裡放同學寫的說明，100 字以內。" },
+  { n: "04", length: "00:44", title: "範例作品 04", name: "學生姓名", hue: 170, video: "", desc: "（範例）這裡放同學寫的說明，100 字以內。" },
+  { n: "05", length: "00:32", title: "範例作品 05", name: "學生姓名", hue: 290, video: "", desc: "（範例）這裡放同學寫的說明，100 字以內。" },
+  { n: "06", length: "00:40", title: "範例作品 06", name: "學生姓名", hue: 340, video: "", desc: "（範例）這裡放同學寫的說明，100 字以內。" }
+];
+
+/* ---- 渲染 ---- */
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderWorks() {
+  grid.textContent = "";
+  WORKS.forEach(function (w) {
+    const li = el("li", "work");
+    const frame = el("div", "frame");
+    if (w.video) {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(w.video);
+      f.title = w.title;
+      f.loading = "lazy";
+      f.allow = "fullscreen; picture-in-picture";
+      f.setAttribute("allowfullscreen", "");
+      frame.appendChild(f);
+    } else {
+      frame.classList.add("empty");
+      frame.style.setProperty("--h", w.hue);
+      frame.appendChild(el("span", "label", "影片待上傳"));
+      frame.appendChild(el("span", "len", w.length));
+    }
+    li.appendChild(frame);
+
+    const meta = el("div", "meta");
+    meta.appendChild(el("span", "", w.n));
+    meta.appendChild(el("span", "", w.length));
+    li.appendChild(meta);
+    li.appendChild(el("h3", "", w.title));
+    li.appendChild(el("p", "by", w.name));
+    li.appendChild(el("p", "desc", w.desc));
+    grid.appendChild(li);
+  });
+  count.textContent = "共 " + WORKS.length + " 件";
+}
+renderWorks();
+
+/* ---- 主視覺：慢速移動的光斑，帶一點殘影。沒有閃爍。 ---- */
+(function () {
+  const c = document.getElementById("hero");
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const blobs = [
+    { r: 120, h: 38,  a: 0.30, fx: 0.00031, fy: 0.00023, px: 0.0, py: 1.3 },
+    { r: 95,  h: 205, a: 0.24, fx: 0.00024, fy: 0.00037, px: 2.1, py: 0.4 },
+    { r: 80,  h: 20,  a: 0.22, fx: 0.00041, fy: 0.00029, px: 4.0, py: 2.7 }
+  ];
+  function step(t) {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    blobs.forEach(function (b) {
+      const x = W * (0.5 + 0.34 * Math.sin(t * b.fx + b.px));
+      const y = H * (0.5 + 0.30 * Math.sin(t * b.fy + b.py));
+      const g = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+      g.addColorStop(0, "hsla(" + b.h + ", 80%, 60%, " + b.a + ")");
+      g.addColorStop(1, "hsla(" + b.h + ", 80%, 60%, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    });
+  }
+  // 先畫好一張完整的畫面，載入時就不是黑的
+  for (let t = 0; t < 9000; t += 40) step(t);
+  if (reduce) return;
+  let t0 = 9000, last = performance.now();
+  function loop(now) {
+    t0 += now - last; last = now;
+    step(t0);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
