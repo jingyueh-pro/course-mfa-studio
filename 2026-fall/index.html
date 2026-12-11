@@ -113,7 +113,7 @@ h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 8px; font-
 .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 14px 0 4px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
 .work h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.4; margin: 0; }
 .work .by { margin: 0 0 8px; font-size: 0.875rem; color: var(--muted); }
-.work .desc { margin: 0; font-size: 0.9375rem; max-width: 65ch; }
+.work .desc { margin: 0; font-size: 0.9375rem; max-width: 65ch; white-space: pre-line; }
 
 /* 資訊 */
 .info { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); border-top: 1px solid var(--line); }
@@ -196,7 +196,8 @@ const WORKS = [
     desc: "閉上眼睛看見來自四面八方的衝擊 、 穿梭、交錯和碰撞，色彩失序 、 聚集又擴散在明暗之中，思緒慢慢找到方向。" },
   { n: "04", length: "", title: "", name: "", hue: 170, video: "", desc: "" },
   { n: "05", length: "", title: "", name: "", hue: 290, video: "", desc: "" },
-  { n: "06", length: "", title: "", name: "", hue: 340, video: "", desc: "" },
+  { n: "06", length: "00:33", title: "蜉光未名", name: "鄭庭昀", hue: 340, video: "4N2ojeMaFRY",
+    desc: "它沒有固定的形體，也不曾擁有真正的名字。誕生於光影交界，游離於真實與虛幻之間。不屬於任何既定物種，也不需要遵循任何存在的規則。\n它，只是存在著。\n存在於每日的清晨，藏身於光線流轉間的縫隙，在無人察覺的片刻裡，悄然地浮現，從未消失。" },
   { n: "07", length: "", title: "", name: "", hue: 95, video: "", desc: "" },
   { n: "08", length: "00:49", title: "光影的延展", name: "吳婷諭", hue: 250, video: "V73N85HlqeU",
     desc: "光在記憶裡漸漸褪去，卻不曾真正消失。我將光影鏡射、旋轉，再一層層疊合，向四方綻開成對稱的圖樣；細線與柔光彼此滲透，在清晰與朦朧間呼吸。隨著樂音起落，形態聚散流轉，光一次次重生，延展成流動不息的記憶。" },
@@ -204,7 +205,7 @@ const WORKS = [
 ];
 
 /* 輪播一輪的總秒數：取自作品資料表的「輪播一輪總長（秒）」，作品增加後要更新 */
-const LOOP_SEC = 140;
+const LOOP_SEC = 177;
 
 /* ---- 渲染 ---- */
 const grid = document.getElementById("grid");
