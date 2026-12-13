@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>視覺藝術創作｜臺北市立大學視覺藝術學系</title>
+<meta name="description" content="臺北市立大學視覺藝術學系「視覺藝術創作」課程網站：各學期期末成果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#0e1116; --surface:#161b23; --line:#2a313c; --line-soft:#1f252e;
+  --text:#ebe8e1; --muted:#9aa3b0; --faint:#6f7884; --accent:#f0b95a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);}
+body{
+  color:var(--text);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.in{
+  max-width:720px; margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+}
+.hero .in{padding-top:calc(env(safe-area-inset-top,0px) + 76px);padding-bottom:56px;border-bottom:1px solid var(--line);}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.24em;color:var(--muted);margin-bottom:22px;}
+h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(2.2rem,7.6vw,3.3rem);line-height:1.2;letter-spacing:.03em;margin:0 0 20px;text-wrap:balance;}
+.lede{font-size:.98rem;color:var(--muted);max-width:44ch;margin:0;}
+
+.main .in{padding-block:46px 72px;}
+.now{display:block;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);padding:22px 20px;color:inherit;text-decoration:none;}
+.now:hover{border-color:var(--accent);}
+.now .n{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.2em;color:var(--muted);}
+.now .t{font-family:"Noto Serif TC",serif;font-weight:600;font-size:1.3rem;margin:6px 0 2px;}
+.now .e{font-size:.86rem;color:var(--muted);}
+.now .go{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:var(--accent);margin-top:12px;display:block;}
+h2.sec{font-family:"Noto Serif TC",serif;font-weight:600;font-size:1.1rem;letter-spacing:.04em;margin:52px 0 12px;}
+.past{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.past li{border-bottom:1px solid var(--line-soft);}
+.past a{display:grid;grid-template-columns:7.5rem 1fr;gap:14px;padding:14px 2px;color:inherit;text-decoration:none;}
+.past a:hover{background:var(--surface);}
+.past .y{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--faint);}
+footer{margin-top:58px;padding-top:24px;border-top:1px solid var(--line);font-size:.8rem;color:var(--faint);line-height:1.9;}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="kicker">臺北市立大學視覺藝術學系</div>
+    <h1>視覺藝術創作</h1>
+    <p class="lede">課程成果網站。每學期的期末作品都留在這裡。</p>
+  </div>
+</header>
+
+<main class="main">
+  <div class="in">
+    <!-- 本學期：換學期時只改這一塊的連結和文字 -->
+    <a class="now" href="/2026-fall/">
+      <span class="n">本學期　2026 秋</span>
+      <div class="t">梯間之光</div>
+      <div class="e">2026.12.21 — 12.24　系館梯間投影幕</div>
+      <span class="go">看本學期成果 →</span>
+    </a>
+
+    <h2 class="sec">歷屆</h2>
+    <!-- 歷屆：新學期開始時，把上一學期加在最上面 -->
+    <ul class="past">
+      <li><a href="/2026-fall/"><span class="y">2026 秋</span><span>梯間之光</span></a></li>
+    </ul>
+
+    <footer>
+      臺北市立大學視覺藝術學系　視覺藝術創作<br>
+      指導教師　曾靖越
+    </footer>
+  </div>
+</main>
+</body>
+</html>
