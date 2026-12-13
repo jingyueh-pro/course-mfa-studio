@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>視覺藝術創作Ⅳ期末成果展</title>
+<title>梯間之光｜視覺藝術創作 2026 秋</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -134,7 +134,7 @@ footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--lin
 
 <div class="wrap">
   <header class="topbar">
-    <div class="brand">視覺藝術創作Ⅳ期末成果展</div>
+    <div class="brand"><a href="/" style="color:inherit;text-decoration:none">視覺藝術創作</a> · 2026 秋期末成果展</div>
     <nav aria-label="頁內導覽">
       <a href="#about">關於</a>
       <a href="#works">作品</a>
@@ -172,36 +172,37 @@ footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--lin
       <div><dt>展期</dt><dd>12 月 21 日（一）至 12 月 24 日（四）</dd></div>
       <div><dt>作品地點</dt><dd>系館梯間投影幕</dd></div>
       <div><dt>觀看時間</dt><dd>11:00–15:00</dd></div>
-      <div><dt>課程</dt><dd>視覺藝術創作Ⅳ</dd></div>
+      <div><dt>課程</dt><dd>視覺藝術創作</dd></div>
       <div><dt>指導老師</dt><dd>曾靖越</dd></div>
       <div><dt>聯絡</dt><dd><a href="mailto:jingyueh@utaipei.edu.tw">jingyueh@utaipei.edu.tw</a></dd></div>
     </dl>
     <p class="rights">作品皆經作者同意公開，影片版權屬於作者。</p>
   </section>
 
-  <footer>© 2026 視覺藝術創作Ⅳ 全體同學</footer>
+  <footer>© 2026 視覺藝術創作 全體同學</footer>
 </div>
 
 <script>
-/* ---- 作品資料：共 9 個欄位，順序就是作品資料表的順序 ----
+/* ---- 作品資料：共 10 個欄位，順序就是作品資料表的順序 ----
    title 留空的欄位不會顯示，之後有作品就把它填進去。
    length : 影片長度，格式 "00:38"
    video  : YouTube 不公開連結網址最後那串代碼，例如 "dQw4w9WgXcQ"
-   hue    : 沒有影片時預留畫面的色相，0–360 */
+   hue    : 沒有影片時預留畫面的色相，0–360
+   consent: 拿到學生「書面同意」後才改成 true；false 的不會顯示 */
 const WORKS = [
-  { n: "01", length: "00:34", title: "在佛羅倫斯的教堂，光落下的地方有顏色", name: "陳加欣", hue: 38, video: "ks1f9lxnhBk",
+  { n: "01", length: "00:34", title: "在佛羅倫斯的教堂，光落下的地方有顏色", consent: true, name: "陳加欣", hue: 38, video: "ks1f9lxnhBk",
     desc: "2023年夏天在佛羅倫斯的教堂，我單純地感受著不同於亞洲的氛圍。漫步其間，我經過一片小小的玻璃花窗，午後的陽光穿透它印在磁磚地上，斑斕的色彩散發著溫和的光。塵埃隨著空氣輕盈漂浮著。" },
-  { n: "02", length: "", title: "", name: "", hue: 205, video: "", desc: "" },
-  { n: "03", length: "00:45", title: "衝撞", name: "陳珮瑋", hue: 20, video: "tvc_tRHncEk",
+  { n: "02", length: "", title: "", consent: false, name: "", hue: 205, video: "", desc: "" },
+  { n: "03", length: "00:45", title: "衝撞", consent: true, name: "陳珮瑋", hue: 20, video: "tvc_tRHncEk",
     desc: "閉上眼睛看見來自四面八方的衝擊 、 穿梭、交錯和碰撞，色彩失序 、 聚集又擴散在明暗之中，思緒慢慢找到方向。" },
-  { n: "04", length: "", title: "", name: "", hue: 170, video: "", desc: "" },
-  { n: "05", length: "", title: "", name: "", hue: 290, video: "", desc: "" },
-  { n: "06", length: "00:33", title: "蜉光未名", name: "鄭庭昀", hue: 340, video: "4N2ojeMaFRY",
+  { n: "04", length: "", title: "", consent: false, name: "", hue: 170, video: "", desc: "" },
+  { n: "05", length: "", title: "", consent: false, name: "", hue: 290, video: "", desc: "" },
+  { n: "06", length: "00:33", title: "蜉光未名", consent: true, name: "鄭庭昀", hue: 340, video: "4N2ojeMaFRY",
     desc: "它沒有固定的形體，也不曾擁有真正的名字。誕生於光影交界，游離於真實與虛幻之間。不屬於任何既定物種，也不需要遵循任何存在的規則。\n它，只是存在著。\n存在於每日的清晨，藏身於光線流轉間的縫隙，在無人察覺的片刻裡，悄然地浮現，從未消失。" },
-  { n: "07", length: "", title: "", name: "", hue: 95, video: "", desc: "" },
-  { n: "08", length: "00:49", title: "光影的延展", name: "吳婷諭", hue: 250, video: "V73N85HlqeU",
+  { n: "07", length: "", title: "", consent: false, name: "", hue: 95, video: "", desc: "" },
+  { n: "08", length: "00:49", title: "光影的延展", consent: true, name: "吳婷諭", hue: 250, video: "V73N85HlqeU",
     desc: "光在記憶裡漸漸褪去，卻不曾真正消失。我將光影鏡射、旋轉，再一層層疊合，向四方綻開成對稱的圖樣；細線與柔光彼此滲透，在清晰與朦朧間呼吸。隨著樂音起落，形態聚散流轉，光一次次重生，延展成流動不息的記憶。" },
-  { n: "09", length: "", title: "", name: "", hue: 5, video: "", desc: "" }
+  { n: "09", length: "", title: "", consent: false, name: "", hue: 5, video: "", desc: "" }
 ];
 
 /* 輪播一輪的總秒數：取自作品資料表的「輪播一輪總長（秒）」，作品增加後要更新 */
@@ -220,7 +221,7 @@ function el(tag, cls, text) {
 
 function renderWorks() {
   grid.textContent = "";
-  const list = WORKS.filter(function (w) { return w.title; });
+  const list = WORKS.filter(function (w) { return w.title && w.consent === true; });
   list.forEach(function (w, i) {
     const li = el("li", "work");
     const frame = el("div", "frame");
