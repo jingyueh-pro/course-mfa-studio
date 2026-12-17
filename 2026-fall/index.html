@@ -29,7 +29,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.8;
   -webkit-text-size-adjust: 100%;
 }
@@ -48,8 +48,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: 8px 24px; padding: 20px 0 16px;
 }
-.brand { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--muted); }
-.topbar nav { display: flex; gap: 20px; font-size: 0.875rem; }
+.brand { font-family: var(--font-mono); font-size: 0.9375rem; letter-spacing: 0.04em; color: var(--muted); }
+.topbar nav { display: flex; gap: 24px; font-size: 1rem; }
 .topbar nav a { color: var(--text); text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
 .topbar nav a:hover { border-bottom-color: var(--accent); }
 
@@ -58,17 +58,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .screen canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
 .screen .cap {
   position: absolute; left: 12px; bottom: 10px;
-  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em;
+  font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em;
   color: #cfd4dc; background: rgba(14, 17, 22, 0.72); padding: 2px 8px;
 }
 .hero-text { padding: 32px 0 8px; }
-.eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin: 0 0 8px; letter-spacing: 0.04em; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.9375rem; color: var(--accent); margin: 0 0 8px; letter-spacing: 0.04em; }
 h1 {
   font-family: var(--font-display); font-weight: 700;
   font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.2; margin: 0 0 16px;
   text-wrap: balance;
 }
-.lead { max-width: 40rem; margin: 0; font-size: 1.0625rem; color: var(--text); }
+.lead { max-width: 42rem; margin: 0; font-size: 1.1875rem; color: var(--text); }
 
 /* 規格列 */
 .specs {
@@ -76,18 +76,18 @@ h1 {
   margin: 32px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
 .specs div { padding: 14px 16px 14px 0; }
-.specs dt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
-.specs dd { margin: 2px 0 0; font-size: 1rem; }
+.specs dt { font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); letter-spacing: 0.04em; }
+.specs dd { margin: 2px 0 0; font-size: 1.125rem; }
 
 /* 作品區 */
 section { padding-top: 56px; }
 h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 8px; font-weight: 600; text-wrap: balance; }
-.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.9375rem; max-width: 40rem; }
-.count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 24px; }
+.sub { margin: 0 0 20px; color: var(--muted); font-size: 1.0625rem; max-width: 42rem; }
+.count { font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); margin: 0 0 24px; }
 
 .grid {
   display: grid; gap: 40px 24px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   list-style: none; margin: 0; padding: 0;
 }
 .work .frame {
@@ -103,26 +103,26 @@ h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 8px; font-
 }
 .work .frame .label {
   position: absolute; left: 10px; top: 8px;
-  font-family: var(--font-mono); font-size: 0.6875rem; color: #cfd4dc; letter-spacing: 0.04em;
+  font-family: var(--font-mono); font-size: 0.8125rem; color: #cfd4dc; letter-spacing: 0.04em;
 }
 .work .frame .len {
   position: absolute; right: 10px; bottom: 8px;
-  font-family: var(--font-mono); font-size: 0.75rem; color: #e8ebf0;
+  font-family: var(--font-mono); font-size: 0.8125rem; color: #e8ebf0;
   background: rgba(14, 17, 22, 0.72); padding: 0 6px;
 }
-.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 14px 0 4px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
-.work h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.4; margin: 0; }
-.work .by { margin: 0 0 8px; font-size: 0.875rem; color: var(--muted); }
-.work .desc { margin: 0; font-size: 0.9375rem; max-width: 65ch; white-space: pre-line; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 16px 0 4px; font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); letter-spacing: 0.04em; }
+.work h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; line-height: 1.4; margin: 0; }
+.work .by { margin: 2px 0 10px; font-size: 1rem; color: var(--muted); }
+.work .desc { margin: 0; font-size: 1.0625rem; line-height: 1.85; max-width: 65ch; white-space: pre-line; }
 
 /* 資訊 */
 .info { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); border-top: 1px solid var(--line); }
 .info div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); }
-.info dt { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
-.info dd { margin: 2px 0 0; }
-.rights { margin-top: 24px; font-size: 0.875rem; color: var(--muted); max-width: 40rem; }
+.info dt { font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); letter-spacing: 0.04em; }
+.info dd { margin: 2px 0 0; font-size: 1.0625rem; }
+.rights { margin-top: 24px; font-size: 1rem; color: var(--muted); max-width: 42rem; }
 
-footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); }
 
 @media (max-width: 480px) {
   .topbar nav { gap: 16px; }
