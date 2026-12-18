@@ -68,6 +68,8 @@ h1 {
   font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.2; margin: 0 0 16px;
   text-wrap: balance;
 }
+.lead p { margin: 0 0 0.9em; }
+.lead p:last-child { margin-bottom: 0; }
 .lead { max-width: 42rem; margin: 0; font-size: 1.1875rem; color: var(--text); }
 
 /* 規格列 */
@@ -124,6 +126,14 @@ h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 8px; font-
 
 footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); }
 
+/* 手機單欄時，作品之間加分隔線 */
+@media (max-width: 743px) {
+  .grid { gap: 0; }
+  .work { padding: 36px 0; border-top: 1px solid var(--line); }
+  .work:first-child { border-top: 0; padding-top: 0; }
+  .work:last-child { padding-bottom: 0; }
+  .work .meta span:first-child { color: var(--accent); }
+}
 @media (max-width: 480px) {
   .topbar nav { gap: 16px; }
   .specs div { padding-right: 8px; }
@@ -150,12 +160,17 @@ footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--lin
   <div class="hero-text" id="about">
     <p class="eyebrow">2026 秋季學期 · 期末成果展</p>
     <h1>梯間之光</h1>
-    <p class="lead">每位同學從自己的期中作品出發，用 TouchDesigner 做成一支影片。影片在系館梯間的投影幕輪播，這個網頁收錄全部作品與同學的說明。</p>
+    <div class="lead">
+      <p>光其實不太會消失。<br>它只是換了個地方，安安靜靜地待著，<br>像抽屜最裡面那封一直沒寄出去的信。</p>
+      <p>有些午後，我們會在樓梯轉角停下來，<br>說不上為什麼。<br>也許是牆上有一小塊亮著的地方，<br>也許只是想起了什麼，又忘了是什麼。</p>
+      <p>記憶大概也是這樣。<br>它不吵，也不太講道理，<br>只是在某個不經意的時刻，輕輕地亮一下。</p>
+      <p>那樣就很好了。</p>
+    </div>
   </div>
 
   <dl class="specs">
     <div><dt>影片長度</dt><dd>30–45 秒</dd></div>
-    <div><dt>規格</dt><dd>1280×720 · 30 fps</dd></div>
+    <div><dt>製作媒材</dt><dd>TouchDesigner</dd></div>
     <div><dt>輪播總長</dt><dd id="loop"></dd></div>
   </dl>
 
