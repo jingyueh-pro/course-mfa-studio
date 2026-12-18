@@ -68,6 +68,8 @@ h1 {
   font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.2; margin: 0 0 16px;
   text-wrap: balance;
 }
+.lead p { margin: 0 0 0.9em; }
+.lead p:last-child { margin-bottom: 0; }
 .lead { max-width: 42rem; margin: 0; font-size: 1.1875rem; color: var(--text); }
 
 /* 規格列 */
@@ -150,12 +152,17 @@ footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--lin
   <div class="hero-text" id="about">
     <p class="eyebrow">2026 秋季學期 · 期末成果展</p>
     <h1>梯間之光</h1>
-    <p class="lead">每位同學從自己的期中作品出發，用 TouchDesigner 做成一支影片。影片在系館梯間的投影幕輪播，這個網頁收錄全部作品與同學的說明。</p>
+    <div class="lead">
+      <p>光其實不太會消失。它只是換了個地方，安安靜靜地待著，像抽屜最裡面那封一直沒寄出去的信。</p>
+      <p>這個學期，每個人都回到自己期中作品的那個房間，打開燈，用 TouchDesigner 把留在那裡的光，一點一點撥亮。</p>
+      <p>十二月，它們在系館梯間的投影幕上輪流亮起。你也許只是剛好路過，在樓梯轉角停下來，看了一會兒。那樣就很好了。</p>
+      <p>這裡收著所有的光，還有它們的主人留下的幾句話。</p>
+    </div>
   </div>
 
   <dl class="specs">
     <div><dt>影片長度</dt><dd>30–45 秒</dd></div>
-    <div><dt>規格</dt><dd>1280×720 · 30 fps</dd></div>
+    <div><dt>製作媒材</dt><dd>TouchDesigner</dd></div>
     <div><dt>輪播總長</dt><dd id="loop"></dd></div>
   </dl>
 
